@@ -1,0 +1,19 @@
+name: SupplySphere CI
+on: [push, pull_request]
+jobs:
+  planning-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r planning/requirements.txt
+      - run: cd planning && pytest
+  api-contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - run: cd api && npm install
+      - run: cd api && npm test
